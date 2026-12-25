@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum ChatType {
+  DIRECT
+  GROUP
+}
+
+model User {
+  id          String       @id @default(uuid()) @db.Char(36)
+  name        String       @db.VarChar(191)
+  email       String       @unique(map: "users_email_key") @db.VarChar(191)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.DateTime(3)
+  chatMembers ChatMember[]
+
+  @@map("users")
+}
+
+model Chat {
+  id          String       @id @default(uuid()) @db.Char(36)
+  type        ChatType     @default(DIRECT)
+  directKey   String?      @unique(map: "chats_direct_key_key") @map("direct_key") @db.VarChar(73)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.DateTime(3)
+  chatMembers ChatMember[]
+
+  @@map("chats")
+}
+
+model ChatMember {
+  chatId   String   @map("chat_id") @db.Char(36)
+  userId   String   @map("user_id") @db.Char(36)
+  joinedAt DateTime @default(now()) @map("joined_at") @db.DateTime(3)
+  chat     Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "chat_members_chat_id_fkey")
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade, map: "chat_members_user_id_fkey")
+
+  @@id([chatId, userId])
+  @@index([userId], map: "chat_members_user_id_idx")
+  @@map("chat_members")
+}

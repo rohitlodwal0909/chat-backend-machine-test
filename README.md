@@ -267,3 +267,5 @@ firestore.rules Firestore client access rules (deny by default)
 ## Environment
 
 Copy `.env.example` to `.env` and adjust values as needed. `FIREBASE_PROJECT_ID` identifies the Firebase project. `FIRESTORE_EMULATOR_HOST` directs local use to the emulator; tests always force `127.0.0.1:8080` and a test project ID. `GOOGLE_APPLICATION_CREDENTIALS` is optional and can point to an absolute JSON file outside this repository; Firebase Admin uses Application Default Credentials and the repository ignores common service-account JSON names. Environment variables are parsed and validated at startup. Logs omit request bodies, headers, credentials, and raw exception messages.
+#   c h a t - b a c k e n d - m a c h i n e - t e s t  
+ 
